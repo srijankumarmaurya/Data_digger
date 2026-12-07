@@ -1,0 +1,79 @@
+-- SELECT * FROM Customers;
++------------+-------------+---------------------+------------------------+
+| CustomerID | Name        | Email               | Address                |
++------------+-------------+---------------------+------------------------+
+|          1 | Alice       | alice.m@example.com | 14 Rose Lane, Surat    |
+|          2 | Karan Joshi | karan.j@example.com | 7 Lake View Road, Pune |
+|          3 | Meera Nair  | meera.n@example.com | 32 Marine Drive, Kochi |
+|          4 | Alice       | alice.k@example.com | 5 Hill Street, Shimla  |
+|          5 | Dev Patel   | dev.p@example.com   | 81 Ring Road, Rajkot   |
++------------+-------------+---------------------+------------------------+
+
+-- SELECT * FROM Customers WHERE Name = 'Alice';
++------------+-------+---------------------+-----------------------+
+| CustomerID | Name  | Email               | Address               |
++------------+-------+---------------------+-----------------------+
+|          1 | Alice | alice.m@example.com | 14 Rose Lane, Surat   |
+|          4 | Alice | alice.k@example.com | 5 Hill Street, Shimla |
++------------+-------+---------------------+-----------------------+
+
+-- SELECT * FROM Orders WHERE CustomerID = 1;
++---------+------------+------------+-------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
++---------+------------+------------+-------------+
+|       1 |          1 | 2026-12-04 |     1746.00 |
+|       4 |          1 | 2026-10-28 |     1198.00 |
++---------+------------+------------+-------------+
+
+-- Orders from the last 30 days
++---------+------------+------------+-------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
++---------+------------+------------+-------------+
+|       1 |          1 | 2026-12-04 |     1746.00 |
+|       2 |          2 | 2026-11-25 |     1298.00 |
+|       3 |          3 | 2026-11-12 |     2999.00 |
++---------+------------+------------+-------------+
+
+-- Highest, lowest and average order
++--------------+-------------+--------------+
+| HighestOrder | LowestOrder | AverageOrder |
++--------------+-------------+--------------+
+|      2999.00 |     1047.00 |  1657.600000 |
++--------------+-------------+--------------+
+
+-- Products, most expensive first
++-----------+-------------------+---------+-------+
+| ProductID | ProductName       | Price   | Stock |
++-----------+-------------------+---------+-------+
+|         4 | Smart Watch       | 2999.00 |    10 |
+|         1 | Bluetooth Speaker | 1299.00 |    40 |
+|         3 | Backpack          |  899.00 |    25 |
+|         5 | Desk Lamp         |  599.00 |    60 |
+|         7 | Phone Charger     |  499.00 |     0 |
+|         2 | Water Bottle      |  349.00 |   120 |
+|         6 | Notebook Pack     |  149.00 |   200 |
++-----------+-------------------+---------+-------+
+
+-- Products priced between 500 and 2000
++-----------+-------------------+---------+-------+
+| ProductID | ProductName       | Price   | Stock |
++-----------+-------------------+---------+-------+
+|         1 | Bluetooth Speaker | 1299.00 |    40 |
+|         3 | Backpack          |  899.00 |    25 |
+|         5 | Desk Lamp         |  599.00 |    60 |
++-----------+-------------------+---------+-------+
+
+-- Most expensive and cheapest price
++---------------+----------+
+| MostExpensive | Cheapest |
++---------------+----------+
+|       2999.00 |   149.00 |
++---------------+----------+
+
+-- Names of the most expensive and cheapest products
++---------------+---------+
+| ProductName   | Price   |
++---------------+---------+
+| Smart Watch   | 2999.00 |
+| Notebook Pack |  149.00 |
++---------------+---------+
