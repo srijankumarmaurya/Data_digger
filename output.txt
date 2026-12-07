@@ -1,3 +1,6 @@
+Expected output of the Data Digger script, worked out for run date 2026-12-07.
+Order dates depend on the day the script is run, so they will differ on another day.
+
 -- SELECT * FROM Customers;
 +------------+-------------+---------------------+------------------------+
 | CustomerID | Name        | Email               | Address                |
@@ -77,3 +80,78 @@
 | Smart Watch   | 2999.00 |
 | Notebook Pack |  149.00 |
 +---------------+---------+
+
+-- Items in order 1
++---------------+---------+-----------+----------+----------+
+| OrderDetailID | OrderID | ProductID | Quantity | SubTotal |
++---------------+---------+-----------+----------+----------+
+|             1 |       1 |         1 |        1 |  1299.00 |
+|             2 |       1 |         6 |        3 |   447.00 |
++---------------+---------+-----------+----------+----------+
+
+-- Total revenue
++--------------+
+| TotalRevenue |
++--------------+
+|      8238.00 |
++--------------+
+
+-- Top 3 best sellers
++---------------+-----------+
+| ProductName   | UnitsSold |
++---------------+-----------+
+| Water Bottle  |         4 |
+| Notebook Pack |         3 |
+| Desk Lamp     |         2 |
++---------------+-----------+
+
+-- Times the Water Bottle (product 2) was sold
++-----------+
+| TimesSold |
++-----------+
+|         2 |
++-----------+
+
+-- After deletes: SELECT * FROM Customers;
++------------+-------------+---------------------+------------------------+
+| CustomerID | Name        | Email               | Address                |
++------------+-------------+---------------------+------------------------+
+|          1 | Alice       | alice.m@example.com | 14 Rose Lane, Surat    |
+|          2 | Karan Joshi | karan.j@example.com | 7 Lake View Road, Pune |
+|          3 | Meera Nair  | meera.n@example.com | 90 Beach Road, Goa     |
+|          4 | Alice       | alice.k@example.com | 5 Hill Street, Shimla  |
++------------+-------------+---------------------+------------------------+
+
+-- After deletes: SELECT * FROM Orders;
++---------+------------+------------+-------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
++---------+------------+------------+-------------+
+|       1 |          1 | 2026-12-04 |     1746.00 |
+|       2 |          2 | 2026-11-25 |     1298.00 |
+|       3 |          3 | 2026-11-12 |     2999.00 |
+|       4 |          1 | 2026-10-28 |     1198.00 |
++---------+------------+------------+-------------+
+
+-- After deletes: SELECT * FROM OrderDetails;
++---------------+---------+-----------+----------+----------+
+| OrderDetailID | OrderID | ProductID | Quantity | SubTotal |
++---------------+---------+-----------+----------+----------+
+|             1 |       1 |         1 |        1 |  1299.00 |
+|             2 |       1 |         6 |        3 |   447.00 |
+|             3 |       2 |         3 |        1 |   899.00 |
+|             4 |       2 |         2 |        1 |   349.00 |
+|             5 |       3 |         4 |        1 |  2999.00 |
+|             6 |       4 |         5 |        2 |  1198.00 |
++---------------+---------+-----------+----------+----------+
+
+-- After deletes: SELECT * FROM Products;
++-----------+-------------------+---------+-------+
+| ProductID | ProductName       | Price   | Stock |
++-----------+-------------------+---------+-------+
+|         1 | Bluetooth Speaker | 1299.00 |    40 |
+|         2 | Water Bottle      |  399.00 |   120 |
+|         3 | Backpack          |  899.00 |    25 |
+|         4 | Smart Watch       | 2999.00 |    10 |
+|         5 | Desk Lamp         |  599.00 |    60 |
+|         6 | Notebook Pack     |  149.00 |   200 |
++-----------+-------------------+---------+-------+
