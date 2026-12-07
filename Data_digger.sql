@@ -1,4 +1,101 @@
 -- =====================================================
+-- Data Digger: a small E-Commerce database in MySQL
+-- Tables: Customers, Orders, Products, OrderDetails
+-- Run this whole file top to bottom in MySQL Workbench
+-- =====================================================
+
+-- Start clean every time, so the script can be re-run without errors.
+-- (Careful: this wipes any old database called data_digger.)
+DROP DATABASE IF EXISTS data_digger;
+CREATE DATABASE data_digger;
+USE data_digger;
+
+
+-- =====================================================
+-- STEP 1: BUILD THE TABLES
+-- =====================================================
+
+-- Customers: one row per person who shops with us
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,   -- MySQL hands out 1, 2, 3... for us
+    Name       VARCHAR(50)  NOT NULL,
+    Email      VARCHAR(60)  NOT NULL UNIQUE,     -- no two customers can share an email
+    Address    VARCHAR(100) NOT NULL
+);
+
+-- Orders: one row per purchase, linked to the customer who made it
+CREATE TABLE Orders (
+    OrderID     INT PRIMARY KEY AUTO_INCREMENT,
+    CustomerID  INT NOT NULL,
+    OrderDate   DATE NOT NULL,
+    TotalAmount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)   -- must be a real customer
+);
+
+-- Products: what the store sells and how many are left
+CREATE TABLE Products (
+    ProductID   INT PRIMARY KEY AUTO_INCREMENT,
+    ProductName VARCHAR(50)   NOT NULL,
+    Price       DECIMAL(10,2) NOT NULL,
+    Stock       INT NOT NULL
+);
+
+-- OrderDetails: the items inside each order (one order can have many items)
+CREATE TABLE OrderDetails (
+    OrderDetailID INT PRIMARY KEY AUTO_INCREMENT,
+    OrderID       INT NOT NULL,
+    ProductID     INT NOT NULL,
+    Quantity      INT NOT NULL,
+    SubTotal      DECIMAL(10,2) NOT NULL,        -- Quantity x Price
+    -- if an order is deleted, its items are cleaned up automatically
+    FOREIGN KEY (OrderID)   REFERENCES Orders(OrderID) ON DELETE CASCADE,
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+);
+
+
+-- =====================================================
+-- STEP 2: FILL THEM WITH SAMPLE DATA
+-- Parent tables first, so the foreign keys always find their match
+-- =====================================================
+
+-- Customers (two Alices, so the "find Alice" query returns more than one row)
+INSERT INTO Customers (Name, Email, Address) VALUES
+('Alice',        'alice.m@example.com',  '14 Rose Lane, Surat'),
+('Karan Joshi',  'karan.j@example.com',  '7 Lake View Road, Pune'),
+('Meera Nair',   'meera.n@example.com',  '32 Marine Drive, Kochi'),
+('Alice',        'alice.k@example.com',  '5 Hill Street, Shimla'),
+('Dev Patel',    'dev.p@example.com',    '81 Ring Road, Rajkot');
+
+-- Products (the Phone Charger is out of stock on purpose)
+INSERT INTO Products (ProductName, Price, Stock) VALUES
+('Bluetooth Speaker', 1299.00, 40),
+('Water Bottle',       349.00, 120),
+('Backpack',           899.00, 25),
+('Smart Watch',       2999.00, 10),
+('Desk Lamp',          599.00, 60),
+('Notebook Pack',      149.00, 200),
+('Phone Charger',      499.00, 0);
+
+-- Orders (dates are counted back from today, so "last 30 days" always has data)
+INSERT INTO Orders (CustomerID, OrderDate, TotalAmount) VALUES
+(1, DATE_SUB(CURDATE(), INTERVAL 3 DAY),  1746.00),
+(2, DATE_SUB(CURDATE(), INTERVAL 12 DAY), 1248.00),
+(3, DATE_SUB(CURDATE(), INTERVAL 25 DAY), 2999.00),
+(1, DATE_SUB(CURDATE(), INTERVAL 40 DAY), 1198.00),
+(4, DATE_SUB(CURDATE(), INTERVAL 70 DAY), 1047.00);
+
+-- Order items (SubTotal is just Quantity x Price)
+INSERT INTO OrderDetails (OrderID, ProductID, Quantity, SubTotal) VALUES
+(1, 1, 1, 1299.00),   -- order 1: 1 speaker
+(1, 6, 3, 447.00),    -- order 1: 3 notebook packs
+(2, 3, 1, 899.00),    -- order 2: 1 backpack
+(2, 2, 1, 349.00),    -- order 2: 1 water bottle
+(3, 4, 1, 2999.00),   -- order 3: 1 smart watch
+(4, 5, 2, 1198.00),   -- order 4: 2 desk lamps
+(5, 2, 3, 1047.00);   -- order 5: 3 water bottles
+
+
+-- =====================================================
 -- STEP 3: CUSTOMER QUERIES (read and update)
 -- =====================================================
 

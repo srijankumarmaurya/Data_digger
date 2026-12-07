@@ -115,7 +115,6 @@ WHERE Price BETWEEN 500 AND 2000;
 
 ## 📁 Project Structure
 
-Data-Digger-SQL/
 ├── main.sql        
 ├── README.md        
 └── output.txt
